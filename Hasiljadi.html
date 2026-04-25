@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tutorial Frontend — Phase 1 & 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f4ef;
+  --surface: #ffffff;
+  --card: #fefcf8;
+  --border: #e5ddd0;
+  --p1: #d4500a;
+  --p1-light: #fff3ed;
+  --p1-mid: #f97316;
+  --p2: #1d4ed8;
+  --p2-light: #eff6ff;
+  --p2-mid: #3b82f6;
+  --text: #1a1714;
+  --muted: #7a6f63;
+  --code-bg: #1e1b16;
+  --code-text: #e8dcc8;
+  --success: #16a34a;
+  --error: #dc2626;
+  --heading: 'Bricolage Grotesque', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--heading);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* Nav */
+.nav {
+  position: sticky;
+  top: 0;
+  background: rgba(247,244,239,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  z-index: 100;
+  padding: 0 24px;
+}
+
+.nav-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav-inner::-webkit-scrollbar { display: none; }
+
+.nav-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+  padding-right: 8px;
+  border-right: 1px solid var(--border);
+  margin-right: 4px;
+}
+
+.nav-btn {
+  padding: 5px 14px;
+  border-radius: 100px;
+  border: 1.5px solid transparent;
+  font-family: var(--heading);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  background: transparent;
+  color: var(--muted);
+  transition: all 0.18s;
+}
+
+.nav-btn:hover { background: var(--border); color: var(--text); }
+.nav-btn.active-p1 { background: var(--p1-light); color: var(--p1); border-color: rgba(212,80,10,0.3); }
+.nav-btn.active-p2 { background: var(--p2-light); color: var(--p2); border-color: rgba(29,78,216,0.3); }
+
+/* Layout */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+}
+
+/* Hero */
+.hero {
+  padding: 52px 0 40px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 20px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 40px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.hero-stat {
+  text-align: right;
+}
+
+.hero-stat .num {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--p1);
+  line-height: 1;
+  font-family: var(--mono);
+}
+
+.hero-stat .label {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Section */
+.section {
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+
+.section.active { display: block; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Chapter header */
+.chapter-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+  padding: 20px 24px;
+  border-radius: 16px;
+}
+
+.ch-p1 { background: linear-gradient(135deg, var(--p1-light), #fff8f5); border: 1px solid rgba(212,80,10,0.15); }
+.ch-p2 { background: linear-gradient(135deg, var(--p2-light), #f8fbff); border: 1px solid rgba(29,78,216,0.15); }
+
+.ch-num {
+  font-size: 2.5rem;
+  font-weight: 800;
+  font-family: var(--mono);
+  line-height: 1;
+}
+
+.ch-p1 .ch-num { color: var(--p1); }
+.ch-p2 .ch-num { color: var(--p2); }
+
+.ch-info h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.ch-info p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.ch-meta {
+  margin-left: auto;
+  text-align: right;
+}
+
+.ch-duration {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* Lesson */
+.lesson {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.lesson-header {
+  padding: 16px 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.lesson-header:hover { background: var(--bg); }
+
+.lesson-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  font-family: var(--mono);
+  flex-shrink: 0;
+}
+
+.p1 .lesson-num { background: var(--p1-light); color: var(--p1); }
+.p2 .lesson-num { background: var(--p2-light); color: var(--p2); }
+
+.lesson-title {
+  font-size: 15px;
+  font-weight: 700;
+  flex: 1;
+}
+
+.lesson-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 100px;
+  font-weight: 700;
+  background: var(--border);
+  color: var(--muted);
+}
+
+.chevron {
+  font-size: 12px;
+  color: var(--muted);
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+
+.lesson.open .chevron { transform: rotate(180deg); }
+
+.lesson-body {
+  display: none;
+  padding: 0 22px 22px;
+  border-top: 1px solid var(--border);
+}
+
+.lesson.open .lesson-body { display: block; }
+
+.lesson-body h4 {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin: 18px 0 10px;
+}
+
+.lesson-body p {
+  font-size: 14px;
+  color: #3a3530;
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+
+.lesson-body ul {
+  margin-left: 20px;
+  margin-bottom: 12px;
+}
+
+.lesson-body ul li {
+  font-size: 14px;
+  color: #3a3530;
+  line-height: 1.7;
+  margin-bottom: 4px;
+}
+
+/* Code block */
+.code-block {
+  background: var(--code-bg);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 14px 0;
+}
+
+.code-header {
+  display: flex;
+  align-items: center;
+  padding: 10px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  gap: 8px;
+}
+
+.code-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.code-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.dot-r { background: #ff5f57; }
+.dot-y { background: #ffbd2e; }
+.dot-g { background: #28c840; }
+
+.code-lang {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-left: auto;
+}
+
+.code-block pre {
+  padding: 16px;
+  overflow-x: auto;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--code-text);
+}
+
+/* Syntax highlight */
+.kw { color: #f472b6; }
+.str { color: #86efac; }
+.cm { color: #6b7280; font-style: italic; }
+.fn { color: #7dd3fc; }
+.num { color: #fbbf24; }
+.attr { color: #fca5a5; }
+.tag-hl { color: #a5f3fc; }
+.val { color: #86efac; }
+.prop { color: #c084fc; }
+
+/* Info box */
+.info-box {
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  font-size: 13px;
+  line-height: 1.6;
+  display: flex;
+  gap: 10px;
+}
+
+.info-box .icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+.info-box.tip { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; }
+.info-box.note { background: #fefce8; border: 1px solid #fde68a; color: #92400e; }
+.info-box.warn { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+
+/* Quiz */
+.quiz {
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.quiz h4 {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: var(--text) !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  margin-bottom: 12px !important;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.quiz-question {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.quiz-opt {
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  font-family: var(--heading);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  transition: all 0.15s;
+  color: var(--text);
+}
+
+.quiz-opt:hover:not(:disabled) { border-color: #aaa; background: #f5f5f5; }
+.quiz-opt.correct { background: #f0fdf4; border-color: #86efac; color: #166534; font-weight: 700; }
+.quiz-opt.wrong { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+.quiz-opt.disabled { cursor: default; }
+
+.quiz-result {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 14px;
+  border-radius: 8px;
+  display: none;
+}
+
+.quiz-result.show { display: block; }
+.quiz-result.ok { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+.quiz-result.no { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+/* Progress tracker */
+.progress-bar-wrap {
+  background: var(--border);
+  border-radius: 100px;
+  height: 6px;
+  margin-bottom: 28px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 100px;
+  transition: width 0.4s ease;
+}
+
+.fill-p1 { background: linear-gradient(90deg, var(--p1), var(--p1-mid)); }
+.fill-p2 { background: linear-gradient(90deg, var(--p2), var(--p2-mid)); }
+
+/* Try it editor */
+.tryit {
+  margin: 14px 0;
+}
+
+.tryit-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tryit textarea {
+  width: 100%;
+  background: var(--code-bg);
+  color: var(--code-text);
+  font-family: var(--mono);
+  font-size: 13px;
+  padding: 14px;
+  border-radius: 10px 10px 0 0;
+  border: none;
+  resize: vertical;
+  min-height: 100px;
+  line-height: 1.6;
+  outline: none;
+}
+
+.tryit-run {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  background: #2a2520;
+  border-radius: 0 0 10px 10px;
+}
+
+.run-btn {
+  padding: 6px 16px;
+  border-radius: 6px;
+  border: none;
+  font-family: var(--heading);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.run-btn-p1 { background: var(--p1); color: white; }
+.run-btn-p2 { background: var(--p2); color: white; }
+.run-btn:hover { opacity: 0.85; }
+
+.tryit-output {
+  background: #161210;
+  border: 1px solid #2a2520;
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+  padding: 12px 14px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: #86efac;
+  min-height: 40px;
+  display: none;
+}
+
+.tryit-output.visible { display: block; }
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 13px;
+}
+
+th {
+  text-align: left;
+  padding: 8px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-weight: 700;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+td {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+td code {
+  background: var(--bg);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--p1);
+}
+
+tr:nth-child(even) td { background: #faf8f5; }
+
+@media (max-width: 600px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-stat { text-align: left; }
+  .ch-meta { display: none; }
+  .lesson-tags { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="nav">
+  <div class="nav-inner">
+    <span class="nav-label">Tutorial</span>
+    <button class="nav-btn active-p1" onclick="showSection('p1', this)">Phase 1 — HTML & CSS</button>
+    <button class="nav-btn" onclick="showSection('p2', this)">Phase 2 — JavaScript</button>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div>
+      <div class="hero-badge">// Frontend Dev Tutorial</div>
+      <h1>Belajar dari<br>Nol ke Siap Kerja</h1>
+    </div>
+    <div class="hero-stat">
+      <div class="num">2</div>
+      <div class="label">Phase tersedia</div>
+    </div>
+  </div>
+
+  <!-- ===================== PHASE 1 ===================== -->
+  <div class="section active" id="section-p1">
+
+    <div class="chapter-header ch-p1">
+      <div class="ch-num ch-p1">01</div>
+      <div class="ch-info">
+        <h2>Fondasi Web: HTML & CSS</h2>
+        <p>Pelajari bahasa dasar yang membangun setiap halaman website di dunia.</p>
+      </div>
+      <div class="ch-meta">
+        <div class="ch-duration">⏱ 4–6 minggu</div>
+      </div>
+    </div>
+
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill fill-p1" style="width:100%"></div>
+    </div>
+
+    <!-- LESSON 1.1 -->
+    <div class="lesson p1" onclick="toggleLesson(this)">
+      <div class="lesson-header">
+        <div class="lesson-num">1</div>
+        <div class="lesson-title">Apa itu HTML?</div>
+        <div class="lesson-tags"><span class="tag">Dasar</span><span class="tag">Wajib</span></div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="lesson-body">
+        <h4>📖 Penjelasan</h4>
+        <p>HTML (<strong>HyperText Markup Language</strong>) adalah bahasa yang digunakan untuk membuat <em>struktur</em> halaman web. Bayangkan HTML sebagai kerangka tulang dari sebuah bangunan — ia menentukan apa saja yang ada di halaman, tapi belum mengatur tampilannya.</p>
+        <p>Setiap elemen HTML ditulis dalam bentuk <strong>tag</strong> yang diapit tanda <code>&lt; &gt;</code>.</p>
+
+        <div class="info-box note"><span class="icon">💡</span><div>HTML <strong>bukan</strong> bahasa pemrograman. HTML adalah bahasa <em>markup</em> — artinya ia hanya mendeskripsikan struktur konten, bukan logika/perintah seperti JavaScript.</div></div>
+
+        <h4>🔧 Struktur Dasar HTML</h4>
+        <div class="code-block">
+          <div class="code-header"><div class="code-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">html</span></div>
+          <pre><span class="cm">&lt;!-- Ini adalah komentar HTML --&gt;</span>
+<span class="cm">&lt;!DOCTYPE html&gt;</span>  <span class="cm">&lt;!-- Memberitahu browser ini file HTML5 --&gt;</span>
+<span class="tag-hl">&lt;html</span> <span class="attr">lang</span>=<span class="str">"id"</span><span class="tag-hl">&gt;</span>
+
+  <span class="tag-hl">&lt;head&gt;</span>
+    <span class="cm">&lt;!-- Informasi tentang halaman, tidak tampil --&gt;</span>
+    <span class="tag-hl">&lt;meta</span> <span class="attr">charset</span>=<span class="str">"UTF-8"</span><span class="tag-hl">&gt;</span>
+    <span class="tag-hl">&lt;title&gt;</span>Judul Tab Browser<span class="tag-hl">&lt;/title&gt;</span>
+  <span class="tag-hl">&lt;/head&gt;</span>
+
+  <span class="tag-hl">&lt;body&gt;</span>
+    <span class="cm">&lt;!-- Semua yang tampil di browser ada di sini --&gt;</span>
+    <span class="tag-hl">&lt;h1&gt;</span>Halo Dunia!<span class="tag-hl">&lt;/h1&gt;</span>
+    <span class="tag-hl">&lt;p&gt;</span>Ini adalah paragraf pertama saya.<span class="tag-hl">&lt;/p&gt;</span>
+  <span class="tag-hl">&lt;/body&gt;</span>
+
+<span class="tag-hl">&lt;/html&gt;</span></pre>
+        </div>
+
+        <h4>📌 Tag HTML Paling Sering Digunakan</h4>
+        <table>
+          <tr><th>Tag</th><th>Fungsi</th><th>Contoh</th></tr>
+          <tr><td><code>&lt;h1&gt; - &lt;h6&gt;</code></td><td>Judul (heading)</td><td>Judul artikel, section</td></tr>
+          <tr><td><code>&lt;p&gt;</code></td><td>Paragraf teks</td><td>Isi artikel</td></tr>
+          <tr><td><code>&lt;a&gt;</code></td><td>Link/tautan</td><td>Tombol navigasi</td></tr>
+          <tr><td><code>&lt;img&gt;</code></td><td>Gambar</td><td>Foto profil</td></tr>
+          <tr><td><code>&lt;div&gt;</code></td><td>Pembungkus konten</td><td>Container layout</td></tr>
+          <tr><td><code>&lt;ul&gt; / &lt;ol&gt;</code></td><td>Daftar</td><td>Menu navigasi, list</td></tr>
+          <tr><td><code>&lt;button&gt;</code></td><td>Tombol</td><td>Submit form</td></tr>
+          <tr><td><code>&lt;input&gt;</code></td><td>Input dari user</td><td>Form pencarian</td></tr>
+        </table>
+
+        <h4>🧠 Semantic HTML</h4>
+        <p>HTML modern punya <strong>tag semantik</strong> — tag yang namanya mendeskripsikan isi kontennya. Gunakan ini daripada <code>&lt;div&gt;</code> terus-menerus!</p>
+        <div class="code-block">
+          <div class="code-header"><div class="code-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">html</span></div>
+          <pre><span class="tag-hl">&lt;header&gt;</span>   <span class="cm">&lt;!-- Bagian header halaman --&gt;</span>
+<span class="tag-hl">&lt;nav&gt;</span>      <span class="cm">&lt;!-- Menu navigasi --&gt;</span>
+<span class="tag-hl">&lt;main&gt;</span>     <span class="cm">&lt;!-- Konten utama halaman --&gt;</span>
+<span class="tag-hl">&lt;article&gt;</span>  <span class="cm">&lt;!-- Konten mandiri seperti artikel --&gt;</span>
+<span class="tag-hl">&lt;section&gt;</span>  <span class="cm">&lt;!-- Bagian/kelompok konten --&gt;</span>
+<span class="tag-hl">&lt;aside&gt;</span>    <span class="cm">&lt;!-- Sidebar --&gt;</span>
+<span class="tag-hl">&lt;footer&gt;</span>   <span class="cm">&lt;!-- Bagian bawah halaman --&gt;</span></pre>
+        </div>
+
+        <div class="info-box tip"><span class="icon">✅</span><div>Menggunakan semantic HTML membuat kode lebih mudah dibaca, meningkatkan SEO, dan membantu screen reader untuk aksesibilitas.</div></div>
+
+        <!-- Quiz -->
+        <div class="quiz">
+          <h4>🎯 Mini Quiz</h4>
+          <div class="quiz-question">Tag HTML mana yang digunakan untuk membuat link/tautan?</div>
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="checkQuiz(this, false, 'q1-r')">&lt;link&gt;</button>
+            <button class="quiz-opt" onclick="checkQuiz(this, true, 'q1-r')">&lt;a&gt;</button>
+            <button class="quiz-opt" onclick="checkQuiz(this, false, 'q1-r')">&lt;href&gt;</button>
+            <button class="quiz-opt" onclick="checkQuiz(this, false, 'q1-r')">&lt;url&gt;</button>
+          </div>
+          <div class="quiz-result" id="q1-r"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LESSON 1.2 -->
+    <div class="lesson p1" onclick="toggleLesson(this)">
+      <div class="lesson-header">
+        <div class="lesson-num">2</div>
+        <div class="lesson-title">CSS Dasar — Styling Halaman</div>
+        <div class="lesson-tags"><span class="tag">Styling</span><span class="tag">Wajib</span></div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="lesson-body">
+        <h4>📖 Penjelasan</h4>
+        <p>CSS (<strong>Cascading Style Sheets</strong>) adalah bahasa yang mengatur <em>tampilan visual</em> halaman web. Kalau HTML adalah kerangka, CSS adalah cat, furnitur, dan dekorasinya.</p>
+
+        <h4>🔧 Cara Menulis CSS</h4>
+        <div class="code-block">
+          <div class="code-header"><div class="code-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">css</span></div>
+          <pre><span class="cm">/* Selector { property: value; } */</span>
+
+<span class="fn">h1</span> {
+  <span class="prop">color</span>: <span class="str">#d4500a</span>;         <span class="cm">/* warna teks */</span>
+  <span class="prop">font-size</span>: <span class="num">2rem</span>;       <span class="cm">/* ukuran font */</span>
+  <span class="prop">font-weight</span>: <span class="num">700</span>;      <span class="cm">/* ketebalan font */</span>
+  <span class="prop">text-align</span>: <span class="str">center</span>;   <span class="cm">/* rata tengah */</span>
+}
+
+<span class="fn">p</span> {
+  <span class="prop">color</span>: <span class="str">#333</span>;
+  <span class="prop">line-height</span>: <span class="num">1.6</span>;     <span class="cm">/* jarak antar baris */</span>
+  <span class="prop">max-width</span>: <span class="num">600px</span>;
+}
+
+<span class="cm">/* Class selector — diawali titik */</span>
+<span class="fn">.kartu</span> {
+  <span class="prop">background</span>: <span class="str">white</span>;
+  <span class="prop">border-radius</span>: <span class="num">12px</span>;
+  <span class="prop">padding</span>: <span class="num">24px</span>;
+  <span class="prop">box-shadow</span>: <span class="num">0 4px 20px</span> <span class="str">rgba(0,0,0,0.1)</span>;
+}
+
+<span class="cm">/* ID selector — diawali hash */</span>
+<span class="fn">#tombol-utama</span> {
+  <span class="prop">background</span>: <span class="str">#d4500a</span>;
+  <span class="prop">color</span>: <span class="str">white</span>;
+  <span class="prop">padding</span>: <span class="num">12px 24px</span>;
+}</pre>
+        </div>
+
+        <h4>📐 Box Model — Konsep Paling Penting</h4>
+        <p>Setiap elemen HTML adalah sebuah "kotak" dengan 4 lapisan:</p>
+        <div class="code-block">
+          <div class="code-header"><div class="code-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">css</span></div>
+          <pre><span class="fn">.kotak</span> {
+  <span class="prop">width</span>: <span class="num">300px</span>;         <span class="cm">/* lebar konten */</span>
+  <span class="prop">height</span>: <span class="num">200px</span>;        <span class="cm">/* tinggi konten */</span>
+
+  <span class="prop">padding</span>: <span class="num">20px</span>;        <span class="cm">/* ruang DALAM border */</span>
+  <span class="prop">border</span>: <span class="num">2px</span> <span class="str">solid</span> <span class="str">#ccc</span>; <span class="cm">/* garis tepi */</span>
+  <span class="prop">margin</span>: <span class="num">16px</span>;         <span class="cm">/* ruang LUAR border (jarak dengan elemen lain) */</span>
+
+  <span class="cm">/* Tip: gunakan border-box agar width = total lebar */</span>
+  <span class="prop">box-sizing</span>: <span class="str">border-box</span>;
+}</pre>
+        </div>
+
+        <div class="info-box tip"><span class="icon">💡</span><div>Selalu tambahkan <code>* { box-sizing: border-box; }</code> di awal file CSS-mu. Ini akan menghindari banyak kebingungan kalkulasi ukuran elemen.</div></div>
+
+        <h4>📏 Flexbox — Layout Modern</h4>
+        <p>Flexbox memudahkan kamu mengatur posisi dan distribusi elemen secara horizontal maupun vertikal.</p>
+        <div class="code-block">
+          <div class="code-header"><div class="code-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">css</span></div>
+          <pre><span class="fn">.container</span> {
+  <span class="prop">display</span>: <span class="str">flex</span>;               <span class="cm">/* aktifkan flexbox */</span>
+  <span class="prop">justify-content</span>: <span class="str">space-between</span>; <span class="cm">/* sumbu utama (horizontal) */</span>
+  <span class="prop">align-items</span>: <span class="str">center</span>;         <span class="cm">/* sumbu silang (vertikal) */</span>
+  <span class="prop">gap</span>: <span class="num">16px</span>;                  <span class="cm">/* jarak antar item */</span>
+  <span class="prop">flex-wrap</span>: <span class="str">wrap</span>;            <span class="cm">/* item pindah baris kalau tidak muat */</span>
+}
+
+<span class="cm">/* justify-content options:
+   flex-start | flex-end | center
+   space-between | space-around | space-evenly */</span>
+
+<span class="cm">/* Tengahkan elemen secara vertikal & horizontal */</span>
+<span class="fn">.tengah</span> {
+  <span class="prop">display</span>: <span class="str">flex</span>;
+  <span class="prop">justify-content</span>: <span class="str">center</span>;
+  <span class="prop">align-items</span>: <span class="str">center</span>;
+}</pre>
+        </div>
+
+        <h4>📱 Responsive Design dengan Media Query</h4>
+        <div class="code-block">
+          <div class="code-header"><div class="code-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">css</span></div>
+          <pre><span class="cm">/* Default: tampilan desktop */</span>
+<span class="fn">.grid</span> {
+  <span class="prop">display</span>: <span class="str">grid</span>;
+  <span class="prop">grid-template-columns</span>: <span class="str">repeat(3, 1fr)</span>;
+  <span class="prop">gap</span>: <span class="num">24px</span>;
+}
+
+<span class="cm">/* Tablet (layar < 768px) */</span>
+<span class="kw">@media</span> (<span class="prop">max-width</span>: <span class="num">768px</span>) {
+  <span class="fn">.grid</span> {
+    <span class="prop">grid-template-columns</span>: <span class="str">repeat(2, 1fr)</span>;
+  }
+}
+
+<span class="cm">/* Mobile (layar < 480px) */</span>
+<span class="kw">@media</span> (<span class="prop">max-width</span>: <span class="num">480px</span>) {
+  <span class="fn">.grid</span> {
+    <span class="prop">grid-template-columns</span>: <span class="str">1fr</span>; <span class="cm">/* 1 kolom */</span>
+  }
+}</pre>
+        </div>
+
+        <!-- Quiz -->
+        <div class="quiz">
+          <h4>🎯 Mini Quiz</h4>
+          <div class="quiz-question">Property CSS mana yang digunakan untuk memberi ruang di DALAM border sebuah elemen?</div>
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="checkQuiz(this, false, 'q2-r')">margin</button>
+            <button class="quiz-opt" onclick="checkQuiz(this, true, 'q2-r')">padding</button>
+            <button class="quiz-opt" onclick="checkQuiz(this, false, 'q2-r')">spacing</button>
+            <button class="quiz-opt" onclick="checkQuiz(this, false, 'q2-r')">gap</button>
+          </div>
+          <div class="quiz-result" id="q2-r"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LESSON 1.3 -->
+    <div class="lesson p1" onclick="toggleLesson(this)">
+      <div class="lesson-header">
+        <div class="lesson-num">3</div>
+        <div class="lesson-title">Forms & Input HTML</div>
+        <div class="lesson-tags"><span class="tag">Interaktif</span></div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="lesson-body">
+        <h4>📖 Penjelasan</h4>
+        <p>Form adalah cara utama user berinteraksi dengan website — login, daftar akun, pencarian, dan lainnya. Wajib dikuasai!</p>
+
+        <div class="code-block">
+          <div class="code-header"><div class="code-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">html</span></div>
+          <pre><span class="tag-hl">&lt;form</span> <span class="attr">action</span>=<span class="str">"/submit"</span> <span class="attr">method</span>=<span class="str">"POST"</span><span class="tag-hl">&gt;</span>
+
+  <span class="cm">&lt;!-- Label selalu pasangkan dengan input --&gt;</span>
+  <span class="tag-hl">&lt;label</span> <span class="attr">for</span>=<span class="str">"nama"</span><span class="tag-hl">&gt;</span>Nama Lengkap<span class="tag-hl">&lt;/label&gt;</span>
+  <span class="tag-hl">&lt;input</span>
+    <span class="attr">type</span>=<span class="str">"text"</span>
+    <span class="attr">id</span>=<span class="str">"nama"</span>
+    <span class="attr">name</span>=<span class="str">"nama"</span>
+    <span class="attr">placeholder</span>=<span class="str">"Masukkan nama kamu"</span>
+    <span class="attr">required</span>
+  <span class="tag-hl">&gt;</span>
+
+  <span class="tag-hl">&lt;label</span> <span class="attr">for</span>=<span class="str">"email"</span><span class="tag-hl">&gt;</span>Email<span class="tag-hl">&lt;/label&gt;</span>
+  <span class="tag-hl">&lt;input</span> <span class="attr">type</span>=<span class="str">"email"</span> <span class="attr">id</span>=<span class="str">"email"</span> <span class="attr">name</span>=<span class="str">"email"</span><span class="tag-hl">&gt;</span>
+
+  <span class="tag-hl">&lt;label</span> <span class="attr">for</span>=<span class="str">"pesan"</span><span class="tag-hl">&gt;</span>Pesan<span class="tag-hl">&lt;/label&gt;</span>
+  <span class="tag-hl">&lt;textarea</span> <span class="attr">id</span>=<span class="str">"pesan"</span> <span class="attr">name</span>=<span class="str">"pesan"</span> <span class="attr">rows</span>=<span class="str">"4"</span><span class="tag-hl">&gt;&lt;/textarea&gt;</span>
+
+  <span class="tag-hl">&lt;button</span> <span class="attr">type</span>=<span class="str">"submit"</span><span class="tag-hl">&gt;</span>Kirim<span class="tag-hl">&lt;/button&gt;</span>
+<span class="tag-hl">&lt;/form&gt;</span></pre>
+        </div>
+
+        <h4>📌 Tipe Input HTML</h4>
+        <table>
+          <tr><th>Type</th><th>Kegunaan</th></tr>
+          <tr><td><code>type="text"</code></td><td>Teks biasa</td></tr>
+          <tr><td><code>type="email"</code></td><td>Email (ada validasi otomatis)</td></tr>
+          <tr><td><code>type="password"</code></td><td>Password (teks disembunyikan)</td></tr>
+          <tr><td><code>type="number"</code></td><td>Angka saja</td></tr>
+          <tr><td><code>type="checkbox"</code></td><td>Pilihan centang</td></tr>
+          <tr><td><code>type="radio"</code></td><td>Pilihan satu dari banyak</td></tr>
+          <tr><td><code>type="file"</code></td><td>Upload file</td></tr>
+          <tr><td><code>type="date"</code></td><td>Pilih tanggal</td></tr>
+        </table>
+
+        <div class="info-box warn"><span class="icon">⚠️</span><div>Selalu tambahkan atribut <code>for</code> pada <code>&lt;label&gt;</code> dan cocokkan dengan <code>id</code> input-nya. Ini penting untuk aksesibilitas (screen reader).</div></div>
+      </div>
+    </div>
+
+    <!-- LESSON 1.4 -->
+    <div class="lesson p1" onclick="toggleLesson(this)">
+      <div class="lesson-header">
+        <div class="lesson-num">4</div>
+        <div class="lesson-title">Git & Version Control Dasar</div>
+        <div class="lesson-tags"><span class="tag">Tools</span><span class="tag">Wajib Kerja</span></div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="lesson-body">
+        <h4>📖 Penjelasan</h4>
+        <p>Git adalah sistem untuk melacak perubahan kode. Bayangkan seperti fitur "Riwayat Versi" di Google Docs, tapi jauh lebih powerful. Ini adalah skill yang <strong>wajib dimiliki</strong> untuk bekerja di perusahaan manapun.</p>
+
+        <h4>🔧 Perintah Git yang Sering Dipakai</h4>
+        <div class="code-block">
+          <div class="code-header"><div class="code-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">bash</span></div>
+          <pre><span class="cm"># Setup awal (lakukan sekali)</span>
+<span class="fn">git config</span> --global user.name <span class="str">"Nama Kamu"</span>
+<span class="fn">git config</span> --global user.email <span class="str">"email@kamu.com"</span>
+
+<span class="cm"># Mulai project baru</span>
+<span class="fn">git init</span>                    <span class="cm"># inisialisasi repo git</span>
+
+<span class="cm"># Alur kerja harian (hafal ini!)</span>
+<span class="fn">git status</span>                  <span class="cm"># cek file apa yang berubah</span>
+<span class="fn">git add</span> .                   <span class="cm"># tambahkan semua perubahan ke staging</span>
+<span class="fn">git commit</span> -m <span class="str">"feat: tambah halaman about"</span>  <span class="cm"># simpan snapshot</span>
+<span class="fn">git push</span> origin main        <span class="cm"># kirim ke GitHub</span>
+
+<span class="cm"># Branch (cabang kode)</span>
+<span class="fn">git checkout</span> -b fitur-baru  <span class="cm"># buat branch baru</span>
+<span class="fn">git merge</span> fitur-baru        <span class="cm"># gabungkan ke main</span>
+<span class="fn">git pull</span>                    <span class="cm"># ambil update terbaru dari remote</span></pre>
+        </div>
+
+        <div class="info-box tip"><span class="icon">💡</span><div>Tulis pesan commit yang deskriptif! Gunakan format: <code>feat: deskripsi</code> untuk fitur baru, <code>fix: deskripsi</code> untuk perbaikan bug, <code>docs: deskripsi</code> untuk update dokumentasi.</div></div>
+
+        <h4>🗂️ Workflow GitHub Standar</h4>
+        <div class="code-block">
+          <div class="code-header"><div class="code-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">bash</span></div>
+          <pre><span class="num">1.</span> Buat branch baru untuk setiap fitur/perbaikan
+   <span class="fn">git checkout</span> -b feat/navbar-responsive
+
+<span class="num">2.</span> Kerjakan perubahanmu...
+
+<span class="num">3.</span> Commit perubahan
+   <span class="fn">git add</span> .
+   <span class="fn">git commit</span> -m <span class="str">"feat: buat navbar jadi responsive"</span>
+
+<span class="num">4.</span> Push ke GitHub
+   <span class="fn">git push</span> origin feat/navbar-responsive
+
+<span class="num">5.</span> Buat Pull Request di GitHub
+   → Tim review → di-approve → merge ke main</pre>
+        </div>
+
+        <div class="quiz">
+          <h4>🎯 Mini Quiz</h4>
+          <div class="quiz-question">Perintah Git mana yang digunakan untuk menyimpan snapshot perubahan kode secara lokal?</div>
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="checkQuiz(this, false, 'q3-r')">git push</button>
+            <button class="quiz-opt" onclick="checkQuiz(this, false, 'q3-r')">git add</button>
+            <button class="quiz-opt" onclick="checkQuiz(this, true, 'q3-r')">git commit</button>
+            <button class="quiz-opt" onclick="checkQuiz(this, false, 'q3-r')">git save</button>
+          </div>
+          <div class="quiz-result" id="q3-r"></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end section p1 -->
+
+  <!-- ===================== PHASE 2 ===================== -->
+  <div class="section" id="section-p2">
+
+    <div class="chapter-header ch-p2">
+      <div class="ch-num" style="color:var(--p2)">02</div>
+      <div class="ch-info">
+        <h2>JavaScript — Buat Web Jadi Hidup</h2>
+        <p>Pelajari bahasa pemrograman yang membuat halaman web menjadi interaktif dan dinamis.</p>
+      </div>
+      <div class="ch-meta">
+        <div class="ch-duration">⏱ 6–8 minggu</div>
+      </div>
+    </div>
+
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill fill-p2" style="width:100%"></div>
+    </div>
+
+    <!-- LESSON 2.1 -->
+    <div class="lesson p2" onclick="toggleLesson(this)">
+      <div class="lesson-header">
+        <div class="lesson-num">1</div>
+        <div class="lesson-title">Variabel, Tipe Data & Operator</div>
+        <div class="lesson-tags"><span class="tag">Fundamental</span><span class="tag">Wajib</span></div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="lesson-body">
+        <h4>📖 Variabel</h4>
+        <p>Variabel adalah "wadah" untuk menyimpan data. Di JavaScript modern, gunakan <code>const</code> dan <code>let</code>.</p>
+        <div class="code-block">
+          <div class="code-header"><div class="code-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">javascript</span></div>
+          <pre><span class="cm">// const — nilai tidak bisa diubah (pakai ini sebagai default!)</span>
+<span class="kw">const</span> nama = <span class="str">"Budi"</span>;
+<span class="kw">const</span> umur = <span class="num">25</span>;
+<span class="kw">const</span> isMahasiswa = <span class="kw">true</span>;
+
+<span class="cm">// let — nilai bisa diubah</span>
+<span class="kw">let</span> skor = <span class="num">0</span>;
+skor = skor + <span class="num">10</span>; <span class="cm">// ✅ boleh diubah</span>
+
+<span class="cm">// var — JANGAN dipakai, sudah usang!</span>
+<span class="kw">var</span> lama = <span class="str">"hindari ini"</span>; <span class="cm">// ❌</span>
+
+<span class="cm">// Tipe data dasar JavaScript</span>
+<span class="kw">const</span> teks     = <span class="str">"Halo"</span>;          <span class="cm">// String</span>
+<span class="kw">const</span> angka    = <span class="num">42</span>;              <span class="cm">// Number</span>
+<span class="kw">const</span> desimal  = <span class="num">3.14</span>;            <span class="cm">// Number (float)</span>
+<span class="kw">const</span> benar    = <span class="kw">true</span>;            <span class="cm">// Boolean</span>
+<span class="kw">const</span> kosong   = <span class="kw">null</span>;            <span class="cm">// Null</span>
+<span class="kw">const</span> tidakAda = <span class="kw">undefined</span>;       <span class="cm">// Undefined</span>
+<span class="kw">const</span> daftar   = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>];        <span class="cm">// Array</span>
+<span class="kw">const</span> objek    = { nama: <span class="str">"Budi"</span> }; <span class="cm">// Object</span></pre>
+        </div>
+
+        <h4>🔢 Operator</h4>
+        <div class="code-block">
+          <div class="code-header"><div class="code-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">javascript</span></div>
+          <pre><span class="cm">// Aritmatika</span>
+<span class="num">10</span> + <span class="num">5</span>   <span class="cm">// 15 (tambah)</span>
+<span class="num">10</span> - <span class="num">3</span>   <span class="cm">// 7  (kurang)</span>
+<span class="num">4</span>  * <span class="num">3</span>   <span class="cm">// 12 (kali)</span>
+<span class="num">10</span> / <span class="num">2</span>   <span class="cm">// 5  (bagi)</span>
+<span class="num">10</span> % <span class="num">3</span>   <span class="cm">// 1  (sisa bagi / modulo)</span>
+<span class="num">2</span>  ** <span class="num">3</span>  <span class="cm">// 8  (pangkat)</span>
+
+<span class="cm">// Perbandingan (hasilnya true/false)</span>
+<span class="num">5</span> === <span class="num">5</span>   <span class="cm">// true  (sama persis — PAKAI INI!)</span>
+<span class="num">5</span> !== <span class="num">3</span>   <span class="cm">// true  (tidak sama)</span>
+<span class="num">5</span> >  <span class="num">3</span>    <span class="cm">// true  (lebih besar)</span>
+<span class="num">5</span> >= <span class="num">5</span>   <span class="cm">// true  (lebih besar atau sama)</span>
+<span class="num">5</span> ==  <span class="str">"5"</span> <span class="cm">// true  (jangan pakai == karena bisa bug)</span>
+
+<span class="cm">// Logika</span>
+<span class="kw">true</span> && <span class="kw">false</span>  <span class="cm">// false (AND — kedua harus true)</span>
+<span class="kw">true</span> || <span class="kw">false</span>  <span class="cm">// true  (OR  — cukup satu yang true)</span>
+!<span class="kw">true</span>          <span class="cm">// false (NOT — kebalikan)</span>
+
+<span class="cm">// Template literal (string modern)</span>
+<span class="kw">const</span> nama = <span class="str">"Budi"</span>;
+<span class="kw">const</span> salam = <span class="str">`Halo, <span class="kw">${nama}</span>! Selamat datang.`</span>; <span class="cm">// ✅</span></pre>
+        </div>
+
+        <div class="quiz">
+          <h4>🎯 Mini Quiz</h4>
+          <div class="quiz-question">Keyword mana yang tepat untuk mendeklarasikan variabel yang nilainya TIDAK akan berubah?</div>
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="checkQuiz(this, false, 'q4-r')">var</button>
+            <button class="quiz-opt" onclick="checkQuiz(this, false, 'q4-r')">let</button>
+            <button class="quiz-opt" onclick="checkQuiz(this, true, 'q4-r')">const</button>
+            <button class="quiz-opt" onclick="checkQuiz(this, false, 'q4-r')">static</button>
+          </div>
+          <div class="quiz-result" id="q4-r"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LESSON 2.2 -->
+    <div class="lesson p2" onclick="toggleLesson(this)">
+      <div class="lesson-header">
+        <div class="lesson-num">2</div>
+        <div class="lesson-title">Fungsi, Kondisi & Perulangan</div>
+        <div class="lesson-tags"><span class="tag">Logika</span><span class="tag">Wajib</span></div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="lesson-body">
+        <h4>🔧 Fungsi (Function)</h4>
+        <p>Fungsi adalah blok kode yang bisa dipanggil berkali-kali. Prinsipnya: tulis sekali, pakai banyak.</p>
+        <div class="code-block">
+          <div class="code-header"><div class="code-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">javascript</span></div>
+          <pre><span class="cm">// Function declaration</span>
+<span class="kw">function</span> <span class="fn">sapa</span>(nama) {
+  <span class="kw">return</span> <span class="str">`Halo, <span class="kw">${nama}</span>!`</span>;
+}
+<span class="fn">sapa</span>(<span class="str">"Budi"</span>); <span class="cm">// → "Halo, Budi!"</span>
+
+<span class="cm">// Arrow function (cara modern, lebih ringkas)</span>
+<span class="kw">const</span> <span class="fn">tambah</span> = (a, b) => a + b;
+<span class="fn">tambah</span>(<span class="num">3</span>, <span class="num">5</span>); <span class="cm">// → 8</span>
+
+<span class="cm">// Arrow function dengan body (lebih dari 1 baris)</span>
+<span class="kw">const</span> <span class="fn">hitungDiskon</span> = (harga, persen) => {
+  <span class="kw">const</span> diskon = harga * (persen / <span class="num">100</span>);
+  <span class="kw">return</span> harga - diskon;
+};
+<span class="fn">hitungDiskon</span>(<span class="num">100000</span>, <span class="num">20</span>); <span class="cm">// → 80000</span>
+
+<span class="cm">// Default parameter</span>
+<span class="kw">const</span> <span class="fn">greet</span> = (nama = <span class="str">"teman"</span>) => <span class="str">`Hai, <span class="kw">${nama}</span>!`</span>;
+<span class="fn">greet</span>();        <span class="cm">// → "Hai, teman!"</span>
+<span class="fn">greet</span>(<span class="str">"Ani"</span>);  <span class="cm">// → "Hai, Ani!"</span></pre>
+        </div>
+
+        <h4>🔀 Kondisi (If/Else)</h4>
+        <div class="code-block">
+          <div class="code-header"><div class="code-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">javascript</span></div>
+          <pre><span class="kw">const</span> nilai = <span class="num">75</span>;
+
+<span class="kw">if</span> (nilai >= <span class="num">90</span>) {
+  console.<span class="fn">log</span>(<span class="str">"A - Sangat Baik"</span>);
+} <span class="kw">else if</span> (nilai >= <span class="num">75</span>) {
+  console.<span class="fn">log</span>(<span class="str">"B - Baik"</span>); <span class="cm">// ← ini yang dijalankan</span>
+} <span class="kw">else if</span> (nilai >= <span class="num">60</span>) {
+  console.<span class="fn">log</span>(<span class="str">"C - Cukup"</span>);
+} <span class="kw">else</span> {
+  console.<span class="fn">log</span>(<span class="str">"D - Perlu Remedial"</span>);
+}
+
+<span class="cm">// Ternary operator (kondisi singkat)</span>
+<span class="kw">const</span> status = nilai >= <span class="num">60</span> ? <span class="str">"Lulus"</span> : <span class="str">"Gagal"</span>;
+
+<span class="cm">// Nullish coalescing (jika null/undefined)</span>
+<span class="kw">const</span> username = <span class="kw">null</span>;
+<span class="kw">const</span> tampilkan = username ?? <span class="str">"Tamu"</span>; <span class="cm">// → "Tamu"</span></pre>
+        </div>
+
+        <h4>🔁 Perulangan (Loop)</h4>
+        <div class="code-block">
+          <div class="code-header"><div class="code-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">javascript</span></div>
+          <pre><span class="cm">// for loop klasik</span>
+<span class="kw">for</span> (<span class="kw">let</span> i = <span class="num">0</span>; i < <span class="num">5</span>; i++) {
+  console.<span class="fn">log</span>(<span class="str">`Iterasi ke-<span class="kw">${i}</span>`</span>);
+}
+
+<span class="cm">// Loop array dengan forEach (paling sering dipakai!)</span>
+<span class="kw">const</span> buah = [<span class="str">"apel"</span>, <span class="str">"mangga"</span>, <span class="str">"jeruk"</span>];
+buah.<span class="fn">forEach</span>((item) => {
+  console.<span class="fn">log</span>(item);
+});
+
+<span class="cm">// map — buat array baru dari array lama</span>
+<span class="kw">const</span> angka = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>];
+<span class="kw">const</span> dobel = angka.<span class="fn">map</span>((n) => n * <span class="num">2</span>);
+<span class="cm">// → [2, 4, 6, 8]</span>
+
+<span class="cm">// filter — saring elemen yang memenuhi kondisi</span>
+<span class="kw">const</span> genap = angka.<span class="fn">filter</span>((n) => n % <span class="num">2</span> === <span class="num">0</span>);
+<span class="cm">// → [2, 4]</span>
+
+<span class="cm">// reduce — akumulasi nilai</span>
+<span class="kw">const</span> total = angka.<span class="fn">reduce</span>((acc, n) => acc + n, <span class="num">0</span>);
+<span class="cm">// → 10</span></pre>
+        </div>
+
+        <div class="info-box tip"><span class="icon">💡</span><div>Di dunia React dan frontend modern, <code>map()</code>, <code>filter()</code>, dan <code>reduce()</code> digunakan SANGAT sering. Hafal ketiga ini!</div></div>
+
+        <div class="quiz">
+          <h4>🎯 Mini Quiz</h4>
+          <div class="quiz-question">Method array mana yang membuat array BARU dengan mengubah setiap elemennya?</div>
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="checkQuiz(this, false, 'q5-r')">filter()</button>
+            <button class="quiz-opt" onclick="checkQuiz(this, true, 'q5-r')">map()</button>
+            <button class="quiz-opt" onclick="checkQuiz(this, false, 'q5-r')">forEach()</button>
+            <button class="quiz-opt" onclick="checkQuiz(this, false, 'q5-r')">reduce()</button>
+          </div>
+          <div class="quiz-result" id="q5-r"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LESSON 2.3 -->
+    <div class="lesson p2" onclick="toggleLesson(this)">
+      <div class="lesson-header">
+        <div class="lesson-num">3</div>
+        <div class="lesson-title">DOM Manipulation — Buat Web Interaktif</div>
+        <div class="lesson-tags"><span class="tag">Browser</span><span class="tag">Praktis</span></div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="lesson-body">
+        <h4>📖 Apa itu DOM?</h4>
+        <p>DOM (<strong>Document Object Model</strong>) adalah representasi halaman HTML dalam bentuk objek yang bisa diakses dan diubah oleh JavaScript. Inilah cara JS berinteraksi dengan halaman web.</p>
+
+        <div class="code-block">
+          <div class="code-header"><div class="code-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">javascript</span></div>
+          <pre><span class="cm">// Ambil elemen dari HTML</span>
+<span class="kw">const</span> judul = document.<span class="fn">querySelector</span>(<span class="str">"h1"</span>);
+<span class="kw">const</span> tombol = document.<span class="fn">querySelector</span>(<span class="str">"#tombol"</span>);
+<span class="kw">const</span> kartuList = document.<span class="fn">querySelectorAll</span>(<span class="str">".kartu"</span>);
+
+<span class="cm">// Ubah konten & style</span>
+judul.textContent = <span class="str">"Judul Baru!"</span>;
+judul.style.color = <span class="str">"red"</span>;
+tombol.classList.<span class="fn">add</span>(<span class="str">"aktif"</span>);
+tombol.classList.<span class="fn">remove</span>(<span class="str">"disabled"</span>);
+tombol.classList.<span class="fn">toggle</span>(<span class="str">"open"</span>); <span class="cm">// toggle on/off</span>
+
+<span class="cm">// Event listener — reaksi saat user berinteraksi</span>
+tombol.<span class="fn">addEventListener</span>(<span class="str">"click"</span>, () => {
+  console.<span class="fn">log</span>(<span class="str">"Tombol diklik!"</span>);
+});
+
+<span class="cm">// Baca nilai input</span>
+<span class="kw">const</span> input = document.<span class="fn">querySelector</span>(<span class="str">"#search"</span>);
+input.<span class="fn">addEventListener</span>(<span class="str">"input"</span>, (e) => {
+  console.<span class="fn">log</span>(e.target.value); <span class="cm">// nilai yang diketik</span>
+});
+
+<span class="cm">// Buat & tambahkan elemen baru</span>
+<span class="kw">const</span> itemBaru = document.<span class="fn">createElement</span>(<span class="str">"li"</span>);
+itemBaru.textContent = <span class="str">"Item baru dari JS"</span>;
+document.<span class="fn">querySelector</span>(<span class="str">"ul"</span>).<span class="fn">appendChild</span>(itemBaru);</pre>
+        </div>
+
+        <h4>📌 Event yang Sering Digunakan</h4>
+        <table>
+          <tr><th>Event</th><th>Kapan terjadi</th></tr>
+          <tr><td><code>click</code></td><td>Saat elemen diklik</td></tr>
+          <tr><td><code>input</code></td><td>Saat nilai input berubah (real-time)</td></tr>
+          <tr><td><code>submit</code></td><td>Saat form dikirim</td></tr>
+          <tr><td><code>keydown</code></td><td>Saat tombol keyboard ditekan</td></tr>
+          <tr><td><code>mouseover</code></td><td>Saat kursor masuk ke elemen</td></tr>
+          <tr><td><code>DOMContentLoaded</code></td><td>Saat HTML selesai dimuat</td></tr>
+        </table>
+
+        <!-- Try it -->
+        <h4>✏️ Coba Sendiri (JavaScript Console)</h4>
+        <div class="tryit">
+          <div class="tryit-label">▶ Ketik kode JavaScript dan klik Jalankan</div>
+          <textarea id="editor-dom" spellcheck="false">// Coba buat array dan gunakan map()
+const angka = [1, 2, 3, 4, 5];
+const kuadrat = angka.map(n => n * n);
+console.log(kuadrat);</textarea>
+          <div class="tryit-run">
+            <span style="font-family:var(--mono);font-size:11px;color:#555">JavaScript Sandbox</span>
+            <button class="run-btn run-btn-p2" onclick="runCode('editor-dom', 'output-dom')">▶ Jalankan</button>
+          </div>
+          <div class="tryit-output" id="output-dom"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LESSON 2.4 -->
+    <div class="lesson p2" onclick="toggleLesson(this)">
+      <div class="lesson-header">
+        <div class="lesson-num">4</div>
+        <div class="lesson-title">Async JS — Fetch API & Promise</div>
+        <div class="lesson-tags"><span class="tag">Modern JS</span><span class="tag">API</span></div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="lesson-body">
+        <h4>📖 Kenapa Async?</h4>
+        <p>JavaScript berjalan <em>satu baris per satu baris</em> (synchronous). Tapi ada operasi yang butuh waktu, seperti mengambil data dari server. Async JS memungkinkan kita menunggu operasi itu <strong>tanpa memblokir</strong> kode lainnya.</p>
+
+        <h4>🔧 async/await — Cara Modern</h4>
+        <div class="code-block">
+          <div class="code-header"><div class="code-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">javascript</span></div>
+          <pre><span class="cm">// Fetch data dari API (contoh: data pengguna)</span>
+<span class="kw">const</span> <span class="fn">ambilPengguna</span> = <span class="kw">async</span> (id) => {
+  <span class="kw">try</span> {
+    <span class="cm">// fetch() mengembalikan Promise</span>
+    <span class="kw">const</span> response = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">`https://api.example.com/users/<span class="kw">${id}</span>`</span>);
+
+    <span class="cm">// Cek apakah request berhasil</span>
+    <span class="kw">if</span> (!response.ok) {
+      <span class="kw">throw new</span> <span class="fn">Error</span>(<span class="str">"Gagal mengambil data"</span>);
+    }
+
+    <span class="cm">// Parse JSON dari response</span>
+    <span class="kw">const</span> data = <span class="kw">await</span> response.<span class="fn">json</span>();
+    console.<span class="fn">log</span>(data);
+    <span class="kw">return</span> data;
+
+  } <span class="kw">catch</span> (error) {
+    console.<span class="fn">error</span>(<span class="str">"Error:"</span>, error.message);
+  }
+};
+
+<span class="cm">// Panggil fungsi async</span>
+<span class="fn">ambilPengguna</span>(<span class="num">1</span>);
+
+<span class="cm">// Contoh POST request (kirim data)</span>
+<span class="kw">const</span> <span class="fn">buatPost</span> = <span class="kw">async</span> (dataBaru) => {
+  <span class="kw">const</span> response = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">"https://api.example.com/posts"</span>, {
+    method: <span class="str">"POST"</span>,
+    headers: { <span class="str">"Content-Type"</span>: <span class="str">"application/json"</span> },
+    body: <span class="fn">JSON.stringify</span>(dataBaru)
+  });
+  <span class="kw">return</span> response.<span class="fn">json</span>();
+};</pre>
+        </div>
+
+        <h4>⛓️ Promise — Cara Lama (perlu dipahami)</h4>
+        <div class="code-block">
+          <div class="code-header"><div class="code-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">javascript</span></div>
+          <pre><span class="fn">fetch</span>(<span class="str">"https://jsonplaceholder.typicode.com/posts/1"</span>)
+  .<span class="fn">then</span>((response) => response.<span class="fn">json</span>())
+  .<span class="fn">then</span>((data) => console.<span class="fn">log</span>(data))
+  .<span class="fn">catch</span>((error) => console.<span class="fn">error</span>(error));
+
+<span class="cm">// Promise.all — jalankan banyak async sekaligus</span>
+<span class="kw">const</span> [posts, users] = <span class="kw">await</span> <span class="fn">Promise.all</span>([
+  <span class="fn">fetch</span>(<span class="str">"/api/posts"</span>).<span class="fn">then</span>(r => r.<span class="fn">json</span>()),
+  <span class="fn">fetch</span>(<span class="str">"/api/users"</span>).<span class="fn">then</span>(r => r.<span class="fn">json</span>())
+]);</pre>
+        </div>
+
+        <div class="info-box note"><span class="icon">📝</span><div>Selalu gunakan <code>try/catch</code> saat menggunakan <code>async/await</code>. Ini akan menangkap error jika request gagal (misal: tidak ada internet, server error, dll).</div></div>
+
+        <!-- Try it -->
+        <h4>✏️ Coba Sendiri — Fetch API</h4>
+        <div class="tryit">
+          <div class="tryit-label">▶ Fetch data dari API publik (butuh internet)</div>
+          <textarea id="editor-fetch" spellcheck="false">// Mengambil data dari API publik gratis
+const getData = async () => {
+  const res = await fetch('https://jsonplaceholder.typicode.com/todos/1');
+  const data = await res.json();
+  return JSON.stringify(data, null, 2);
+};
+
+getData().then(result => console.log(result));</textarea>
+          <div class="tryit-run">
+            <span style="font-family:var(--mono);font-size:11px;color:#555">JavaScript Sandbox</span>
+            <button class="run-btn run-btn-p2" onclick="runCode('editor-fetch', 'output-fetch')">▶ Jalankan</button>
+          </div>
+          <div class="tryit-output" id="output-fetch"></div>
+        </div>
+
+        <div class="quiz">
+          <h4>🎯 Mini Quiz</h4>
+          <div class="quiz-question">Keyword apa yang digunakan untuk menunggu hasil sebuah Promise dalam fungsi async?</div>
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="checkQuiz(this, false, 'q6-r')">then</button>
+            <button class="quiz-opt" onclick="checkQuiz(this, false, 'q6-r')">wait</button>
+            <button class="quiz-opt" onclick="checkQuiz(this, true, 'q6-r')">await</button>
+            <button class="quiz-opt" onclick="checkQuiz(this, false, 'q6-r')">async</button>
+          </div>
+          <div class="quiz-result" id="q6-r"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LESSON 2.5 -->
+    <div class="lesson p2" onclick="toggleLesson(this)">
+      <div class="lesson-header">
+        <div class="lesson-num">5</div>
+        <div class="lesson-title">ES6+ Modern JavaScript</div>
+        <div class="lesson-tags"><span class="tag">Modern</span><span class="tag">Shortcut</span></div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="lesson-body">
+        <h4>📖 Fitur Modern yang Wajib Dikenal</h4>
+        <p>JavaScript terus berkembang. Fitur-fitur ES6+ ini dipakai di hampir semua kode React dan proyek modern.</p>
+
+        <div class="code-block">
+          <div class="code-header"><div class="code-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">javascript</span></div>
+          <pre><span class="cm">// ── Destructuring ──────────────────────────────</span>
+<span class="kw">const</span> user = { nama: <span class="str">"Budi"</span>, umur: <span class="num">25</span>, kota: <span class="str">"Jakarta"</span> };
+<span class="kw">const</span> { nama, umur } = user; <span class="cm">// ambil properti spesifik</span>
+
+<span class="kw">const</span> warna = [<span class="str">"merah"</span>, <span class="str">"hijau"</span>, <span class="str">"biru"</span>];
+<span class="kw">const</span> [pertama, kedua] = warna; <span class="cm">// merah, hijau</span>
+
+<span class="cm">// ── Spread & Rest Operator ──────────────────────</span>
+<span class="kw">const</span> arr1 = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>];
+<span class="kw">const</span> arr2 = [<span class="num">4</span>, <span class="num">5</span>];
+<span class="kw">const</span> gabung = [...arr1, ...arr2]; <span class="cm">// [1,2,3,4,5]</span>
+
+<span class="kw">const</span> copy = { ...user, kota: <span class="str">"Bandung"</span> }; <span class="cm">// copy + override</span>
+
+<span class="cm">// Rest parameter</span>
+<span class="kw">const</span> <span class="fn">jumlahkan</span> = (...angka) => angka.<span class="fn">reduce</span>((a, b) => a + b);
+<span class="fn">jumlahkan</span>(<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>); <span class="cm">// → 10</span>
+
+<span class="cm">// ── Optional Chaining (?.) ──────────────────────</span>
+<span class="kw">const</span> profile = { user: { nama: <span class="str">"Budi"</span> } };
+<span class="kw">const</span> hp = profile?.user?.nomorHP; <span class="cm">// undefined (tidak error!)</span>
+
+<span class="cm">// ── Modules (import/export) ─────────────────────</span>
+<span class="cm">// file: utils.js</span>
+<span class="kw">export const</span> <span class="fn">formatRupiah</span> = (angka) => `Rp ${angka.<span class="fn">toLocaleString</span>()}`;
+<span class="kw">export default function</span> <span class="fn">hitungPPN</span>(harga) { <span class="kw">return</span> harga * <span class="num">1.11</span>; }
+
+<span class="cm">// file: main.js</span>
+<span class="kw">import</span> hitungPPN, { formatRupiah } <span class="kw">from</span> <span class="str">"./utils.js"</span>;</pre>
+        </div>
+
+        <div class="info-box tip"><span class="icon">🚀</span><div>Kuasai <strong>destructuring</strong> dan <strong>spread operator</strong> terlebih dahulu. Dua fitur ini digunakan hampir di setiap baris kode React yang akan kamu tulis nanti.</div></div>
+
+        <div class="quiz">
+          <h4>🎯 Mini Quiz</h4>
+          <div class="quiz-question">Apa output dari kode berikut?<br><code style="font-size:13px;background:#f0f0f0;padding:4px 8px;border-radius:4px;display:inline-block;margin-top:6px">const [a, b] = [10, 20, 30]; console.log(a + b);</code></div>
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="checkQuiz(this, false, 'q7-r')">Error</button>
+            <button class="quiz-opt" onclick="checkQuiz(this, false, 'q7-r')">60</button>
+            <button class="quiz-opt" onclick="checkQuiz(this, true, 'q7-r')">30</button>
+            <button class="quiz-opt" onclick="checkQuiz(this, false, 'q7-r')">undefined</button>
+          </div>
+          <div class="quiz-result" id="q7-r"></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end section p2 -->
+
+</div><!-- end container -->
+
+<script>
+// Navigation
+function showSection(phase, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('section-' + phase).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    b.classList.remove('active-p1', 'active-p2');
+  });
+  btn.classList.add('active-' + phase);
+}
+
+// Toggle lesson
+function toggleLesson(el) {
+  if (event.target.classList.contains('quiz-opt') || event.target.closest('.quiz')) return;
+  el.classList.toggle('open');
+}
+
+// Quiz checker
+function checkQuiz(btn, isCorrect, resultId) {
+  const parent = btn.closest('.quiz-options');
+  const result = document.getElementById(resultId);
+  if (parent.querySelector('.correct') || parent.querySelector('.wrong')) return;
+
+  const opts = parent.querySelectorAll('.quiz-opt');
+  opts.forEach(o => { o.disabled = true; o.classList.add('disabled'); });
+
+  if (isCorrect) {
+    btn.classList.add('correct');
+    result.textContent = '✅ Betul! Jawaban kamu benar.';
+    result.className = 'quiz-result show ok';
+  } else {
+    btn.classList.add('wrong');
+    // Highlight correct
+    opts.forEach(o => {
+      if (o.onclick.toString().includes('true')) o.classList.add('correct');
+    });
+    result.textContent = '❌ Belum tepat. Perhatikan jawaban yang benar di atas.';
+    result.className = 'quiz-result show no';
+  }
+}
+
+// Code runner
+function runCode(editorId, outputId) {
+  const code = document.getElementById(editorId).value;
+  const output = document.getElementById(outputId);
+  output.classList.add('visible');
+  
+  const logs = [];
+  const origLog = console.log;
+  const origError = console.error;
+  
+  console.log = (...args) => logs.push(args.map(a =>
+    typeof a === 'object' ? JSON.stringify(a, null, 2) : String(a)).join(' '));
+  console.error = (...args) => logs.push('❌ ' + args.join(' '));
+
+  try {
+    const fn = new Function(code);
+    const result = fn();
+    if (result instanceof Promise) {
+      result.then(() => {
+        console.log = origLog;
+        console.error = origError;
+        output.textContent = logs.join('\n') || '(tidak ada output)';
+      }).catch(e => {
+        console.log = origLog;
+        console.error = origError;
+        output.textContent = '❌ Error: ' + e.message;
+        output.style.color = '#fca5a5';
+      });
+      output.textContent = '⏳ Menunggu hasil async...';
+      return;
+    }
+  } catch(e) {
+    logs.push('❌ Error: ' + e.message);
+    output.style.color = '#fca5a5';
+  }
+
+  console.log = origLog;
+  console.error = origError;
+  output.textContent = logs.join('\n') || '(tidak ada output)';
+  output.style.color = '#86efac';
+}
+</script>
+</body>
+</html>
